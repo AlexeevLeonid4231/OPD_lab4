@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ЛР4 • Реакция на движущийся объект</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">ЛР4: Реакция на движущийся объект</div>
+      <nav class="nav">
+        <button class="nav-toggle" id="nav-toggle">≡</button>
+        <ul class="nav-list" id="nav-list">
+          <li><a href="#home" data-link>Главная</a></li>
+          <li><a href="#auth" data-link>Роли и вход</a></li>
+          <li class="role-expert"><a href="#respondents" data-link>Респонденты</a></li>
+          <li><a href="#run" data-link>Прохождение</a></li>
+          <li class="role-expert"><a href="#plan" data-link>План и приглашение</a></li>
+          <li class="role-expert"><a href="#results-expert" data-link>Результаты (Эксперт)</a></li>
+          <li class="role-respondent"><a href="#results-me" data-link>Мои результаты</a></li>
+          <li><a href="report.html">Отчет</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <section id="home" data-section>
+      <h1>Лабораторная работа 4</h1>
+      <p>Простая и сложная реакция на движущийся объект. Длительность до 45 минут, настраиваемое ускорение, пер-минутная статистика, нормирование.</p>
+    </section>
+    <section id="auth" data-section hidden>
+      <h2>Роли и вход</h2>
+      <div class="grid-two">
+        <form id="expert-login" class="card form">
+          <h3>Эксперт</h3>
+          <label>Имя<input id="exp-name" required></label>
+          <label>Email<input id="exp-email" type="email" required></label>
+          <button class="btn" type="submit">Войти как эксперт</button>
+        </form>
+        <form id="respondent-login" class="card form">
+          <h3>Респондент</h3>
+          <label>ФИО<input id="resp-name" required></label>
+          <div class="grid-two">
+            <label>Пол<select id="resp-sex"><option value="M">М</option><option value="F">Ж</option></select></label>
+            <label>Возраст<input id="resp-age" type="number" min="10" max="100" required></label>
+          </div>
+          <button class="btn" type="submit">Войти как респондент</button>
+        </form>
+      </div>
+    </section>
+    <section id="respondents" data-section hidden>
+      <h2>Респонденты</h2>
+      <div class="grid-two">
+        <form id="add-respondent" class="card form">
+          <label>ФИО<input id="add-name" required></label>
+          <div class="grid-two">
+            <label>Пол<select id="add-sex"><option value="M">М</option><option value="F">Ж</option></select></label>
+            <label>Возраст<input id="add-age" type="number" min="10" max="100" required></label>
+          </div>
+          <button class="btn" type="submit">Добавить</button>
+        </form>
+        <div class="card"><h3>Список</h3><div id="resp-list"></div></div>
+      </div>
+    </section>
+    <section id="run" data-section hidden>
+      <h2>Прохождение</h2>
+      <div class="grid-two">
+        <div class="card form">
+          <label>Режим<select id="mode"><option value="simple">Простая</option><option value="complex">Сложная</option></select></label>
+          <div class="grid-two">
+            <label>Длительность (мин, 2–45)<input id="minutes" type="number" min="2" max="45" value="2"></label>
+            <label>Показывать время<input id="show-time" type="checkbox" checked></label>
+          </div>
+          <div class="grid-two">
+            <label>Показывать результат/мин<input id="per-minute" type="checkbox" checked></label>
+            <label>Зона попадания (px)<input id="zone-width" type="number" min="30" max="150" value="60"></label>
+          </div>
+          <h3>Ускорение</h3>
+          <div class="grid-two">
+            <label>Старт. скорость (px/с)<input id="speed0" type="number" min="50" max="800" value="220"></label>
+            <label>Приращение (px/с)<input id="speedAdd" type="number" min="0" max="400" value="40"></label>
+          </div>
+          <div class="grid-two">
+            <label>Период ускорения (сек)<input id="speedPeriod" type="number" min="5" max="300" value="30"></label>
+            <label>Частота ускорений (раз)<input id="speedTimes" type="number" min="0" max="100" value="5"></label>
+          </div>
+          <button id="start" class="btn">Начать</button>
+          <button id="stop" class="btn" disabled>Стоп</button>
+          <div id="status" class="muted"></div>
+        </div>
+        <div class="card">
+          <div class="progress"><div id="progress-bar"></div></div>
+          <div id="arena" class="arena">
+            <div id="zone" class="zone"></div>
+            <div id="ball" class="ball"></div>
+            <div id="ball2" class="ball ball2"></div>
+            <div id="ball3" class="ball ball3"></div>
+          </div>
+          <div class="hint muted">Клик в зоне или клавиша пробел при входе цели в зону. Фальстарт перезапускает момент входа.</div>
+          <div id="live-stats" class="muted"></div>
+        </div>
+      </div>
+    </section>
+    <section id="plan" data-section hidden>
+      <h2>План и приглашение</h2>
+      <div class="grid-two">
+        <div class="card">
+          <label>Респондент<select id="plan-respondent"></select></label>
+          <label>Последовательность режимов<select id="plan-modes" multiple size="2">
+            <option value="simple">Простая</option>
+            <option value="complex">Сложная</option>
+          </select></label>
+          <button id="make-link" class="btn">Сформировать ссылку</button>
+        </div>
+        <div class="card"><h3>Ссылка-приглашение</h3><input id="invite-link" readonly></div>
+      </div>
+    </section>
+    <section id="results-expert" data-section hidden>
+      <h2>Результаты (Эксперт)</h2>
+      <div class="grid-two">
+        <div class="card">
+          <label>Респондент<select id="res-expert-respondent"></select></label>
+          <label>Режим<select id="res-expert-mode"><option value="simple">Простая</option><option value="complex">Сложная</option></select></label>
+          <button id="res-expert-refresh" class="btn">Показать</button>
+        </div>
+        <div class="card">
+          <h3>Итоги</h3>
+          <div id="res-expert-summary"></div>
+          <h3>Все тесты</h3>
+          <div id="res-expert-all"></div>
+        </div>
+      </div>
+    </section>
+    <section id="results-me" data-section hidden>
+      <h2>Мои результаты</h2>
+      <div class="grid-two">
+        <div class="card">
+          <label>Режим<select id="res-me-mode"><option value="simple">Простая</option><option value="complex">Сложная</option></select></label>
+          <button id="res-me-refresh" class="btn">Показать</button>
+        </div>
+        <div class="card">
+          <h3>Итоги</h3>
+          <div id="res-me-summary"></div>
+          <h3>Все мои тесты</h3>
+          <div id="res-me-all"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© ЛР4 Реакция на движущийся объект</div>
+      <div><a href="report.html">Отчет</a></div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
+
